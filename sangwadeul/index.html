@@ -182,6 +182,8 @@ button{font:inherit;cursor:pointer}
 #visit strong{color:var(--sun);font-weight:700}
 .tel{color:#fff;font-weight:700;font-size:20px;text-underline-offset:3px}
 .inf small{display:block;opacity:.8;font-size:13px;margin-top:4px}
+.chips{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.chips li{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
 .go{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;border-radius:999px;background:var(--sun);color:#245a2a;font-weight:800;font-size:18px;text-decoration:none;margin-top:28px}
 @media(max-width:820px){.inf{grid-template-columns:1fr}}
 footer{background:var(--f);color:#cfe3c7;font-size:14px;padding:0 0 30px;text-align:center}
@@ -193,7 +195,7 @@ footer{background:var(--f);color:#cfe3c7;font-size:14px;padding:0 0 30px;text-al
   <div class="inf">
    <div><h3 data-t="addrH">주소</h3><p>제주 제주시 월랑로4길 21</p><p data-t="addrS">제주시 노형동</p></div>
    <div><h3 data-t="hourH">영업시간</h3><p data-t="hours">월–금 10:00–20:00<br>토 10:00–15:00<br><strong>매주 일요일 휴무</strong></p></div>
-   <div><h3 data-t="telH">전화 · 주차</h3><p><a class="tel" href="tel:064-744-4981">064-744-4981</a></p><p data-t="park">주차 가능</p></div>
+   <div><h3 data-t="telH">전화 · 이용 안내</h3><p><a class="tel" href="tel:064-744-4981">064-744-4981</a></p><ul class="chips"><li data-t="park">주차 가능</li><li data-t="togo">포장 가능</li><li data-t="rsv">예약 가능</li></ul></div>
   </div>
   <a class="go" href="https://naver.me/xXrEwN9l" data-t="map">네이버 지도로 길찾기 →</a>
  </div>
@@ -207,14 +209,14 @@ en:{brand:'Sangwadeul Bibimbap',tag:'Nohyeong, Jeju City · Bibimbap &amp; Army 
  k1:'Our story',s1h:'A meal full of green',s1p:'True to our name — “mountains and fields” — we pile on greens and vegetables for a filling meal that’s easy on the stomach.',
  p1h:'A day of veggies',p1p:'Topped with a variety of seasoned greens: a day’s vegetables in one bowl.',p2h:'Sizzling stone pot',p2p:'Our stone pot bibimbap stays hot to the very last spoonful.',p3h:'Jeju pork',p3p:'Our spicy marinated pork and pork bulgogi are made with Jeju pork.',
  k2:'Signature',s2h:'Don’t miss these',k3:'Set ideas',s3h:'How many in your party?',k4:'Full menu',s4h:'Menu &amp; prices',s4p:'Army stew and marinated pork: minimum 2 servings. Rice is ₩1,000 extra.',board:'View original menu board',
- k5:'Visit us',s5h:'See you at Sangwadeul',addrH:'Address',addrS:'21 Wollang-ro 4-gil, Jeju City<small>Show the Korean address above to your taxi driver.</small>',hourH:'Hours',hours:'Mon–Fri 10:00–20:00<br>Sat 10:00–15:00<br><strong>Closed on Sundays</strong>',telH:'Phone · Parking',park:'Parking available',map:'Directions on Naver Map →',foot:'Sangwadeul Bibimbap · A day’s vegetables in every bowl',photoNote:'※ Photos are for illustration and may differ from the actual dishes.',heroAlt:'Stone pot bibimbap with spinach, lettuce, beef brisket, bulgogi, spicy pork and bean sprouts'},
-zh:{brand:'山果野拌饭',tag:'济州市 老衡洞 · 拌饭 &amp; 部队锅',h1:'把山野<br>装进一碗饭',lead:'山果野拌饭本店的拌饭里<br>有<em>一天所需的蔬菜</em>。',cta1:'查看招牌菜',cta2:'交通指南',
+ k5:'Visit us',s5h:'See you at Sangwadeul',addrH:'Address',addrS:'21 Wollang-ro 4-gil, Jeju City<small>Show the Korean address above to your taxi driver.</small>',hourH:'Hours',hours:'Mon–Fri 10:00–20:00<br>Sat 10:00–15:00<br><strong>Closed on Sundays</strong>',telH:'Phone · Services',park:'Parking available',togo:'Takeout available',rsv:'Reservations available',map:'Directions on Naver Map →',foot:'Sangwadeul Bibimbap · A day’s vegetables in every bowl',photoNote:'※ Photos are for illustration and may differ from the actual dishes.',heroAlt:'Stone pot bibimbap with spinach, lettuce, beef brisket, bulgogi, spicy pork and bean sprouts'},
+zh:{brand:'山野拌饭',tag:'济州市 老衡洞 · 拌饭 &amp; 部队锅',h1:'把山野<br>装进一碗饭',lead:'山野拌饭本店的拌饭里<br>有<em>一天所需的蔬菜</em>。',cta1:'查看招牌菜',cta2:'交通指南',
  k1:'我们的故事',s1h:'满满绿色的一餐',s1p:'正如店名“山与田野”，我们放入大量时蔬，一碗就能吃得饱足又舒服。',
  p1h:'一天的蔬菜量',p1p:'铺满各种时蔬，一碗装下一天所需的蔬菜。',p2h:'热腾腾的石锅',p2p:'石锅拌饭直到最后一口都是热的。',p3h:'济州猪肉',p3p:'辣炒猪肉和猪肉烤肉都使用济州产猪肉。',
  k2:'招牌菜',s2h:'一定要尝尝',k3:'人数推荐套餐',s3h:'几位用餐？',k4:'全部菜单',s4h:'菜单与价格',s4p:'部队锅和辣炒猪肉需点2人份以上，米饭另加1,000韩元。',board:'查看原版菜单',
- k5:'交通指南',s5h:'欢迎光临山果野拌饭本店',addrH:'地址',addrS:'济州市 月朗路4街 21<small>可将上方韩文地址出示给出租车司机。</small>',hourH:'营业时间',hours:'周一至周五 10:00–20:00<br>周六 10:00–15:00<br><strong>每周日休息</strong>',telH:'电话 · 停车',park:'可停车',map:'用Naver地图导航 →',foot:'山果野拌饭本店 · 每一碗都有一天所需的蔬菜',photoNote:'※ 图片仅供参考，请以实物为准。',heroAlt:'石锅拌饭配菠菜、生菜、牛胸肉、烤肉、辣炒猪肉和豆芽'}
+ k5:'交通指南',s5h:'欢迎光临山野拌饭本店',addrH:'地址',addrS:'济州市 月朗路4街 21<small>可将上方韩文地址出示给出租车司机。</small>',hourH:'营业时间',hours:'周一至周五 10:00–20:00<br>周六 10:00–15:00<br><strong>每周日休息</strong>',telH:'电话 · 服务',park:'可停车',togo:'可打包带走',rsv:'可预约',map:'用Naver地图导航 →',foot:'山野拌饭本店 · 每一碗都有一天所需的蔬菜',photoNote:'※ 图片仅供参考，请以实物为准。',heroAlt:'石锅拌饭配菠菜、生菜、牛胸肉、烤肉、辣炒猪肉和豆芽'}
 };
-const N={'산과들비빔밥':['Sangwadeul Signature Bibimbap','山果野招牌拌饭'],'제육비빔밥':['Spicy Pork Bibimbap','辣猪肉拌饭'],'낙지비빔밥':['Octopus Bibimbap','章鱼拌饭'],'불고기비빔밥':['Bulgogi Bibimbap','韩式烤肉拌饭'],'돌솥비빔밥':['Stone Pot Bibimbap','石锅拌饭'],'제육돌솥비빔밥':['Spicy Pork Stone Pot Bibimbap','辣猪肉石锅拌饭'],'낙지돌솥비빔밥':['Octopus Stone Pot Bibimbap','章鱼石锅拌饭'],'불고기돌솥비빔밥':['Bulgogi Stone Pot Bibimbap','韩式烤肉石锅拌饭'],
+const N={'산과들비빔밥':['Sangwadeul Signature Bibimbap','山野招牌拌饭'],'제육비빔밥':['Spicy Pork Bibimbap','辣猪肉拌饭'],'낙지비빔밥':['Octopus Bibimbap','章鱼拌饭'],'불고기비빔밥':['Bulgogi Bibimbap','韩式烤肉拌饭'],'돌솥비빔밥':['Stone Pot Bibimbap','石锅拌饭'],'제육돌솥비빔밥':['Spicy Pork Stone Pot Bibimbap','辣猪肉石锅拌饭'],'낙지돌솥비빔밥':['Octopus Stone Pot Bibimbap','章鱼石锅拌饭'],'불고기돌솥비빔밥':['Bulgogi Stone Pot Bibimbap','韩式烤肉石锅拌饭'],
 '닭곰탕':['Chicken Soup','清炖鸡汤'],'닭개장':['Spicy Chicken Soup','辣鸡汤'],'김치만두국':['Kimchi Dumpling Soup','泡菜饺子汤'],'떡국':['Rice Cake Soup','年糕汤'],
 '산과들 부대찌개':['Signature Army Stew','招牌部队锅'],'삼겹살 부대찌개':['Pork Belly Army Stew','五花肉部队锅'],'차돌 부대찌개':['Beef Brisket Army Stew','牛胸肉部队锅'],
 '제주산 돼지주물럭':['Jeju Spicy Marinated Pork','济州辣炒猪肉'],'제주산 돼지불고기볶음':['Jeju Pork Bulgogi Stir-fry','济州猪肉烤肉'],'볶음밥':['Fried Rice','炒饭'],
