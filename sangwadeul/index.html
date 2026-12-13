@@ -47,9 +47,7 @@ button{font:inherit;cursor:pointer}
 
 <style>
 .hero{position:relative;background:linear-gradient(light-dark(#d9efc2,#17321c),light-dark(#f8fcf2,#0c130d));overflow:hidden}
-.land{position:absolute;left:0;right:0;bottom:0;width:100%;height:60%}
-.sun{position:absolute;right:14%;top:46%;width:clamp(52px,7vw,92px);aspect-ratio:1;border-radius:50%;background:var(--sun);opacity:.9}
-.hero .w{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;padding-top:44px;padding-bottom:90px}
+.hero .w{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;padding-top:44px;padding-bottom:56px}
 .tag{display:inline-block;background:var(--f);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;margin-bottom:16px}
 .hero h1{font-size:clamp(42px,10vw,68px);color:var(--fh);letter-spacing:-.03em;line-height:1.08}
 .hero .lead{font-size:clamp(17px,2.6vw,20px);margin:18px 0 26px;font-weight:700}
@@ -63,13 +61,6 @@ button{font:inherit;cursor:pointer}
 @media(max-width:720px){.hero .w{grid-template-columns:1fr;padding-top:28px}.dish{order:-1;width:min(100%,340px)}}
 </style>
 <header class="hero">
- <svg class="land" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
-  <path d="M0 230 L170 110 L320 210 L470 80 L660 220 L820 120 L1000 230 L1200 140 V400 H0Z" fill="#9fcf7f" opacity=".55"/>
-  <path d="M0 290 Q200 220 400 270 T800 260 T1200 250 V400 H0Z" fill="#6fb24f" opacity=".7"/>
-  <path d="M0 340 Q300 290 600 330 T1200 320 V400 H0Z" fill="#4c9137" opacity=".85"/>
-  <g stroke="#3b7a2b" stroke-width="3" fill="none" opacity=".5"><path d="M0 372 Q300 340 600 368 T1200 360"/><path d="M0 392 Q300 362 600 388 T1200 380"/></g>
- </svg>
- <span class="sun" aria-hidden="true"></span>
  <div class="w">
   <div>
    <span class="tag" data-t="tag">제주시 노형 · 비빔밥 &amp; 부대찌개</span>
@@ -84,7 +75,7 @@ button{font:inherit;cursor:pointer}
 <style>
 .pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
 .pt{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px}
-.pt svg{width:52px;height:52px;margin-bottom:12px}
+.pt img{width:76px;height:76px;border-radius:20px;object-fit:cover;margin-bottom:14px}
 .pt h3{font-size:20px;color:var(--fh);margin-bottom:6px}
 .pt p{color:var(--mut)}
 @media(max-width:720px){.pts{grid-template-columns:1fr}}
@@ -95,9 +86,9 @@ button{font:inherit;cursor:pointer}
   <h2 class="h2" data-t="s1h">초록이 가득한 한 끼</h2>
   <p class="sub" data-t="s1p">가게 이름처럼 산과 들의 나물을 듬뿍 담았습니다. 한 그릇으로 든든하고 속도 편한 식사를 차려 드려요.</p>
   <div class="pts">
-   <div class="pt"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38C10 20 22 8 40 8c0 18-12 30-30 30Z" fill="#4f9a36"/><path d="M10 38 28 20" stroke="#fff" stroke-width="2.5"/></svg><h3 data-t="p1h">하루치 야채 가득</h3><p data-t="p1p">갖가지 나물을 올려 한 그릇에 하루에 필요한 야채를 담았어요.</p></div>
-   <div class="pt"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="30" rx="20" ry="11" fill="#3a3a3a"/><ellipse cx="24" cy="26" rx="17" ry="8" fill="#f08a24"/><path d="M17 14q2-5 0-9M24 14q2-5 0-9M31 14q2-5 0-9" stroke="#c8432a" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><h3 data-t="p2h">끝까지 뜨끈한 돌솥</h3><p data-t="p2p">돌솥비빔밥은 마지막 한 숟가락까지 따뜻하게 즐길 수 있어요.</p></div>
-   <div class="pt"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 40 L18 18 L26 28 L32 20 L44 40Z" fill="#4f9a36"/><circle cx="36" cy="10" r="5" fill="#f2c94c"/></svg><h3 data-t="p3h">제주산 돼지고기</h3><p data-t="p3p">돼지주물럭과 돼지불고기볶음은 제주산 돼지로 만듭니다.</p></div>
+   <div class="pt"><img src="img/hd/bib1.jpg" width="900" height="678" alt="" loading="lazy"><h3 data-t="p1h">하루치 야채 가득</h3><p data-t="p1p">갖가지 나물을 올려 한 그릇에 하루에 필요한 야채를 담았어요.</p></div>
+   <div class="pt"><img src="img/hd/dol1.jpg" width="900" height="678" alt="" loading="lazy"><h3 data-t="p2h">끝까지 뜨끈한 돌솥</h3><p data-t="p2p">돌솥비빔밥은 마지막 한 숟가락까지 따뜻하게 즐길 수 있어요.</p></div>
+   <div class="pt"><img src="img/hd/jm.jpg" width="900" height="678" alt="" loading="lazy"><h3 data-t="p3h">제주산 돼지고기</h3><p data-t="p3p">돼지주물럭과 돼지불고기볶음은 제주산 돼지로 만듭니다.</p></div>
   </div>
  </div>
 </section>
