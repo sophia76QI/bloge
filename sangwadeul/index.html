@@ -48,6 +48,7 @@ button{font:inherit;cursor:pointer}
 <style>
 .hero{position:relative;background:linear-gradient(light-dark(#d9efc2,#17321c),light-dark(#f8fcf2,#0c130d));overflow:hidden}
 .land{position:absolute;left:0;right:0;bottom:0;width:100%;height:60%}
+.sun{position:absolute;right:14%;top:46%;width:clamp(52px,7vw,92px);aspect-ratio:1;border-radius:50%;background:var(--sun);opacity:.9}
 .hero .w{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;padding-top:44px;padding-bottom:90px}
 .tag{display:inline-block;background:var(--f);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;margin-bottom:16px}
 .hero h1{font-size:clamp(42px,10vw,68px);color:var(--fh);letter-spacing:-.03em;line-height:1.08}
@@ -57,18 +58,18 @@ button{font:inherit;cursor:pointer}
 .cta a{min-height:52px;display:inline-flex;align-items:center;padding:0 24px;border-radius:999px;font-weight:800;font-size:17px;text-decoration:none}
 .cta .p{background:var(--f);color:#fff}
 .cta .s{background:var(--card);color:var(--fh);border:2px solid currentColor}
-.dish{justify-self:center;width:min(100%,380px);filter:drop-shadow(0 20px 30px rgba(36,90,42,.35))}
-.dish svg{width:100%;height:auto;display:block}
-@media(max-width:720px){.hero .w{grid-template-columns:1fr;padding-top:28px}.dish{order:-1;width:250px}}
+.dish{justify-self:center;width:min(100%,440px);margin:0;filter:drop-shadow(0 20px 30px rgba(36,90,42,.35))}
+.dish img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:32px;border:6px solid #fff}
+@media(max-width:720px){.hero .w{grid-template-columns:1fr;padding-top:28px}.dish{order:-1;width:min(100%,340px)}}
 </style>
 <header class="hero">
  <svg class="land" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
-  <circle cx="1010" cy="80" r="46" fill="#fff1a6" opacity=".9"/>
   <path d="M0 230 L170 110 L320 210 L470 80 L660 220 L820 120 L1000 230 L1200 140 V400 H0Z" fill="#9fcf7f" opacity=".55"/>
   <path d="M0 290 Q200 220 400 270 T800 260 T1200 250 V400 H0Z" fill="#6fb24f" opacity=".7"/>
   <path d="M0 340 Q300 290 600 330 T1200 320 V400 H0Z" fill="#4c9137" opacity=".85"/>
   <g stroke="#3b7a2b" stroke-width="3" fill="none" opacity=".5"><path d="M0 372 Q300 340 600 368 T1200 360"/><path d="M0 392 Q300 362 600 388 T1200 380"/></g>
  </svg>
+ <span class="sun" aria-hidden="true"></span>
  <div class="w">
   <div>
    <span class="tag" data-t="tag">제주시 노형 · 비빔밥 &amp; 부대찌개</span>
@@ -76,7 +77,7 @@ button{font:inherit;cursor:pointer}
    <p class="lead" data-t="lead">산과들비빔밥 본점의 비빔밥에는<br><em>하루에 필요한 야채</em>가 들어 있습니다.</p>
    <div class="cta"><a class="p" href="#sig" data-t="cta1">대표 메뉴 보기</a><a class="s" href="#visit" data-t="cta2">오시는 길</a></div>
   </div>
-  <div class="dish" aria-hidden="true"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="100" fill="#2b2b2b"/><circle cx="100" cy="100" r="88" fill="#3a3a3a"/><circle cx="100" cy="100" r="82" fill="#f6efe0"/><g stroke="#f6efe0" stroke-width="2"><path d="M100 100 L100 18 A82 82 0 0 1 171 59Z" fill="#4f9a36"/><path d="M100 100 L171 59 A82 82 0 0 1 171 141Z" fill="#f08a24"/><path d="M100 100 L171 141 A82 82 0 0 1 100 182Z" fill="#7a4a2a"/><path d="M100 100 L100 182 A82 82 0 0 1 29 141Z" fill="#f2e6a8"/><path d="M100 100 L29 141 A82 82 0 0 1 29 59Z" fill="#b8392b"/><path d="M100 100 L29 59 A82 82 0 0 1 100 18Z" fill="#2f5d2a"/></g><circle cx="100" cy="100" r="30" fill="#fff"/><circle cx="102" cy="98" r="14" fill="#ffb300"/></svg></div>
+  <figure class="dish"><img id="heroImg" src="img/hd/hero.jpg" width="1200" height="1200" alt="돌솥비빔밥과 시금치나물·상추·차돌·불고기·제육·콩나물무침 상차림" fetchpriority="high"></figure>
  </div>
 </header>
 
@@ -104,10 +105,10 @@ button{font:inherit;cursor:pointer}
 <style>
 #sig{background:var(--mint)}
 .sig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
-.sc{background:var(--card);border-radius:26px;overflow:hidden;border:1px solid var(--line)}
-.sc{display:flex;gap:16px;align-items:center;padding:16px}
-.sc img{width:116px;height:116px;border-radius:50%;object-fit:cover;flex:none;border:4px solid var(--mint)}
-.sc>div{flex:1}
+.sc{background:var(--card);border-radius:26px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.sc img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.sc>div{padding:18px 20px 22px}
+.note{color:var(--mut);font-size:13px;font-weight:700;margin-top:14px}
 .sc .n{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .sc b{font-size:21px}
 .sc .n span{color:var(--r);font-weight:800;font-size:19px;white-space:nowrap}
@@ -120,6 +121,7 @@ button{font:inherit;cursor:pointer}
   <p class="kick" data-t="k2">대표 메뉴</p>
   <h2 class="h2" data-t="s2h">이건 꼭 드셔 보세요</h2>
   <div class="sig" id="sigList"></div>
+  <p class="note" data-t="photoNote">※ 사진은 이해를 돕기 위한 이미지로, 실제 음식과 다를 수 있어요.</p>
  </div>
 </section>
 
@@ -168,6 +170,7 @@ button{font:inherit;cursor:pointer}
   <p class="sub" data-t="s4p">부대찌개·돼지주물럭은 2인분부터 주문할 수 있고, 공기밥은 1,000원 별도예요.</p>
   <div class="tabs" role="tablist" id="tabs"></div>
   <div class="grid" id="grid"></div>
+  <p class="note" data-t="photoNote">※ 사진은 이해를 돕기 위한 이미지로, 실제 음식과 다를 수 있어요.</p>
   <details class="board">
    <summary data-t="board">메뉴판 원본 보기</summary>
    <img src="img/menu.jpg" alt="산과들비빔밥 메뉴판" loading="lazy">
@@ -207,12 +210,12 @@ en:{brand:'Sangwadeul Bibimbap',tag:'Nohyeong, Jeju City · Bibimbap &amp; Army 
  k1:'Our story',s1h:'A meal full of green',s1p:'True to our name — “mountains and fields” — we pile on greens and vegetables for a filling meal that’s easy on the stomach.',
  p1h:'A day of veggies',p1p:'Topped with a variety of seasoned greens: a day’s vegetables in one bowl.',p2h:'Sizzling stone pot',p2p:'Our stone pot bibimbap stays hot to the very last spoonful.',p3h:'Jeju pork',p3p:'Our spicy marinated pork and pork bulgogi are made with Jeju pork.',
  k2:'Signature',s2h:'Don’t miss these',k3:'Set ideas',s3h:'How many in your party?',k4:'Full menu',s4h:'Menu &amp; prices',s4p:'Army stew and marinated pork: minimum 2 servings. Rice is ₩1,000 extra.',board:'View original menu board',
- k5:'Visit us',s5h:'See you at Sangwadeul',addrH:'Address',addrS:'21 Wollang-ro 4-gil, Jeju City',hourH:'Hours',telH:'Phone · Parking',map:'Directions on Naver Map →',foot:'Sangwadeul Bibimbap · A day’s vegetables in every bowl'},
+ k5:'Visit us',s5h:'See you at Sangwadeul',addrH:'Address',addrS:'21 Wollang-ro 4-gil, Jeju City',hourH:'Hours',telH:'Phone · Parking',map:'Directions on Naver Map →',foot:'Sangwadeul Bibimbap · A day’s vegetables in every bowl',photoNote:'※ Photos are for illustration and may differ from the actual dishes.',heroAlt:'Stone pot bibimbap with spinach, lettuce, beef brisket, bulgogi, spicy pork and bean sprouts'},
 zh:{brand:'山果野拌饭',tag:'济州市 老衡洞 · 拌饭 &amp; 部队锅',h1:'把山野<br>装进一碗饭',lead:'山果野拌饭本店的拌饭里<br>有<em>一天所需的蔬菜</em>。',cta1:'招牌菜',cta2:'交通指南',
  k1:'我们的故事',s1h:'满满绿色的一餐',s1p:'正如店名“山与田野”，我们放入大量时蔬，一碗就能吃得饱足又舒服。',
  p1h:'一天的蔬菜量',p1p:'铺满各种时蔬，一碗装下一天所需的蔬菜。',p2h:'热腾腾的石锅',p2p:'石锅拌饭直到最后一口都是热的。',p3h:'济州猪肉',p3p:'辣腌猪肉和炒烤猪肉都使用济州产猪肉。',
  k2:'招牌菜',s2h:'一定要尝尝',k3:'人数推荐套餐',s3h:'几位用餐？',k4:'全部菜单',s4h:'菜单与价格',s4p:'部队锅、辣腌猪肉需2人份起点，米饭另加1,000韩元。',board:'查看原版菜单',
- k5:'交通指南',s5h:'山果野拌饭本店见',addrH:'地址',addrS:'济州市 月朗路4街 21',hourH:'营业时间',telH:'电话 · 停车',map:'用Naver地图导航 →',foot:'山果野拌饭本店 · 每一碗都有一天所需的蔬菜'}
+ k5:'交通指南',s5h:'山果野拌饭本店见',addrH:'地址',addrS:'济州市 月朗路4街 21',hourH:'营业时间',telH:'电话 · 停车',map:'用Naver地图导航 →',foot:'山果野拌饭本店 · 每一碗都有一天所需的蔬菜',photoNote:'※ 图片仅供参考，请以实物为准。',heroAlt:'石锅拌饭配菠菜、生菜、牛胸肉、烤肉、辣炒猪肉和豆芽'}
 };
 const N={'산과들비빔밥':['Sangwadeul Signature Bibimbap','山果野招牌拌饭'],'제육비빔밥':['Spicy Pork Bibimbap','辣猪肉拌饭'],'낙지비빔밥':['Octopus Bibimbap','章鱼拌饭'],'불고기비빔밥':['Bulgogi Bibimbap','韩式烤肉拌饭'],'돌솥비빔밥':['Stone Pot Bibimbap','石锅拌饭'],'제육돌솥비빔밥':['Spicy Pork Stone Pot Bibimbap','辣猪肉石锅拌饭'],'낙지돌솥비빔밥':['Octopus Stone Pot Bibimbap','章鱼石锅拌饭'],'불고기돌솥비빔밥':['Bulgogi Stone Pot Bibimbap','韩式烤肉石锅拌饭'],
 '닭곰탕':['Chicken Soup','鸡肉清汤'],'닭개장':['Spicy Chicken Soup','辣鸡肉汤'],'김치만두국':['Kimchi Dumpling Soup','泡菜饺子汤'],'떡국':['Rice Cake Soup','年糕汤'],
@@ -242,13 +245,14 @@ const $=id=>document.getElementById(id);
 function menu(){
  $('tabs').innerHTML=keys.map(k=>`<button role="tab" aria-selected="${k===cur}" data-k="${k}">${tr(k)}</button>`).join('');
  $('grid').className='grid'+(cur==='추가 · 주류'?' sm':'');
- $('grid').innerHTML=M[cur].map(r=>`<div class="it">${r[3]?`<img src="img/${r[3]}.jpg" alt="" loading="lazy">`:''}<div class="t"><b>${tr(r[0])}</b>${r[1]?`<small>${tr(r[1])}</small>`:''}<span>${won(r[2])}</span></div></div>`).join('');
+ $('grid').innerHTML=M[cur].map(r=>`<div class="it">${r[3]?`<img src="img/hd/${r[3]}.jpg" width="900" height="678" alt="" loading="lazy">`:''}<div class="t"><b>${tr(r[0])}</b>${r[1]?`<small>${tr(r[1])}</small>`:''}<span>${won(r[2])}</span></div></div>`).join('');
 }
 function render(){
  document.documentElement.lang=L==='zh'?'zh-CN':L;
+ const hi=$('heroImg');hi.dataset.ko??=hi.alt;hi.alt=L==='ko'?hi.dataset.ko:T[L].heroAlt;
  document.querySelectorAll('[data-t]').forEach(e=>{const k=e.dataset.t;e.innerHTML=L==='ko'?ko[k]:(T[L][k]??ko[k])});
  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
- $('sigList').innerHTML=SIG.map(s=>`<div class="sc"><img src="img/${s[2]}.jpg" alt=""><div>${s[3]?'<span class="best">BEST</span>':''}<div class="n"><b>${tr(s[0])}</b><span>${won(s[1])}</span></div><p>${s[4][L==='ko'?0:L==='en'?1:2]}</p></div></div>`).join('');
+ $('sigList').innerHTML=SIG.map(s=>`<div class="sc"><img src="img/hd/${s[2]}.jpg" width="900" height="678" alt="${tr(s[0])}" loading="lazy"><div>${s[3]?'<span class="best">BEST</span>':''}<div class="n"><b>${tr(s[0])}</b><span>${won(s[1])}</span></div><p>${s[4][L==='ko'?0:L==='en'?1:2]}</p></div></div>`).join('');
  $('setList').innerHTML=SETS.map(s=>{const t=s[1].reduce((a,l)=>a+l[2],0);return `<div class="set"><h3>${tr(s[0])}</h3><ul>${s[1].map(l=>`<li>${tr(l[0])} × ${l[1]}</li>`).join('')}</ul><div class="tot">${won(t)}</div><small>${tr('1인당')} ${won(t/s[2])}</small></div>`}).join('');
  menu();
 }
